@@ -33,6 +33,9 @@ with tab1:
     name = st.text_input("1. User Login - Your Full Name")
     phone = st.text_input("Phone Number")
     category = st.selectbox("2. Problem Category", PROBLEMS)
+    DEPT={"1":"PWD / CMC Engineering - Roads","2":"CMC Electrical + MESCOM","3":"CMC Water Supply Department","4":"CMC Solid Waste Management","5":"CMC Drainage Department","6":"CMC Engineering - Storm Water","7":"CMC Horticulture / Forest Department","8":"Traffic Police Chikmagalur","9":"CMC Health Department","10":"CMC Horticulture Department","11":"KSRTC Chikmagalur","12":"CMC Veterinary Department","13":"CMC Solid Waste + Police","14":"CMC Town Planning Department","15":"CMC General Administration"}
+    dept=DEPT[category.split(".")[0]]
+    st.success(f"Assigned Department: {dept}")
     desc = st.text_area("3. Enter Problem Description")
     photo = st.file_uploader("4. Upload Problem Photo", type=["jpg","png","jpeg"])
     if photo: st.image(photo, width=300)
