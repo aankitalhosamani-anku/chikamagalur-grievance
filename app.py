@@ -72,7 +72,7 @@ with tab3:
     if st.button("10. Check Status"):
         found = [c for c in st.session_state.complaints if c["ID"]==cid.strip().upper()]
         st.write(found[0] if found else "ID Not Found")
-             if found and "lat" in found[0]:
+         if found and "lat" in found[0]:
             st.map(pd.DataFrame([found[0]]))
             st.link_button("Route from My Location", f"https://www.google.com/maps/dir/?api=1&destination={found[0]['lat']},{found[0]['lon']}")
             st.link_button("Route from CMC Office", f"https://www.google.com/maps/dir/?api=1&origin=City+Municipal+Council+Chikkamagaluru&destination={found[0]['lat']},{found[0]['lon']}")
