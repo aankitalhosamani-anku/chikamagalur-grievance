@@ -43,17 +43,19 @@ with tab1:
     lat, lon = GPS_MAP[location]
     st.info(f"GPS: {lat}, {lon}")
     st.map(pd.DataFrame({"lat":[lat],"lon":[lon]}), zoom=14)
+    st.link_button("Route from My Location", f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}")
+    st.link_button("Route from CMC Office", f"https://www.google.com/maps/dir/?api=1&origin=City+Municipal+Council+Chikkamagaluru&destination={lat},{lon}")
     if st.button("6. Submit Complaint"):
         if name and desc:
             cid = f"CKM{1001+len(st.session_state.complaints)}"
-            st.session_state.complaints.append({"ID":cid,"Name":name,"Phone":phone,"Category":category,"Description":desc,"Location":location,"lat":lat,"lon":lon,"Status":"Received - Pending","Date":datetime.now().strftime("%d-%m-%Y %H:%M"),"Admin_Remark":"Complaint received"})
+            st.session_state.complaints.append({"ID":cid,"Name":name,"Phone":phone,"Category":category, "Department":dept,"Location":location,"lat":lat,"lon":lon,"Description":desc,"Location":location,"lat":lat,"lon":lon,"Status":"Received - Pending","Date":datetime.now().strftime("%d-%m-%Y %H:%M"),"Admin_Remark":"Complaint received"})
             st.success(f"Submitted! Your ID: {cid} Note it down")
         else:
             st.error("Fill Name and Description")
 
 with tab2:
     st.subheader("Chikkamagaluru Region - Nearby Issues")
-    filt = st.selectbox("Filter", ["All"]+PROBLEMS)
+    filt = st.selectbox("Filter", ["All"]+PROBLEMS)+
     data = st.session_state.complaints
     if filt != "All":
         data = [c for c in data if c["Category"]==filt]
@@ -70,6 +72,10 @@ with tab3:
     if st.button("10. Check Status"):
         found = [c for c in st.session_state.complaints if c["ID"]==cid.strip().upper()]
         st.write(found[0] if found else "ID Not Found")
+             if found and "lat" in found[0]:
+            st.map(pd.DataFrame([found[0]]))
+            st.link_button("Route from My Location", f"https://www.google.com/maps/dir/?api=1&destination={found[0]['lat']},{found[0]['lon']}")
+            st.link_button("Route from CMC Office", f"https://www.google.com/maps/dir/?api=1&origin=City+Municipal+Council+Chikkamagaluru&destination={found[0]['lat']},{found[0]['lon']}")
 
 with tab4:
     st.write("7. Admin Receives | 8. Admin Action | 9. Update Status")
