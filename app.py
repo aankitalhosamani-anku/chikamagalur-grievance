@@ -55,7 +55,7 @@ with tab1:
 
 with tab2:
     st.subheader("Chikkamagaluru Region - Nearby Issues")
-    filt = st.selectbox("Filter", ["All"]+PROBLEMS)+
+    filt = st.selectbox("Filter", ["All"]+PROBLEMS)
     data = st.session_state.complaints
     if filt != "All":
         data = [c for c in data if c["Category"]==filt]
